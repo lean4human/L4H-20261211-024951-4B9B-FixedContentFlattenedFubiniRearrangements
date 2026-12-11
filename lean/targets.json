@@ -24,6 +24,30 @@
           "value": "该递推在同一重数下计算三种重排类别的总数，并仅用剩余重数及上一段的首末项计算各类的游程数分布。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive initial content excludes an empty ranking. A residual empty word contributes one exactly in the zero-row branch, ties break only strict runs and the total includes the largest possible index.",
+        "correspondence": {
+          "conclusion": "For each of the three remaining conventions, the target equates the exact run counts and the total with a finite row recurrence.",
+          "correspondence": "The strict and weak comparisons generate the same maximal-run partitions before and after rank compression. The adjacent-row test imposes the leader relation and a true cut in the chosen run relation.",
+          "definitions": "The target uses the ordered alphabet of occupied ranks, maximal contiguous runs, first entries as leaders and distinct words on indexed positions.",
+          "hypotheses": "Theorem 4.2 identifies exactly the eligible positive multiplicity vectors. The Lean bound translates the one-based index into a zero-based index plus one.",
+          "reviewer": "site-review-SL2cuvd12j7ucuim3PILAG5yt4yphIf03eUlIWwXpSE",
+          "scope": "The publication uses inclusive class membership as in the paper’s counting notation. The requested refinement uses each convention’s own run statistic.",
+          "source_statement": "In Section 6 item seven on page 23 the authors ask for the number of rearrangements of a content admitting the strict baseline and for enumeration by the number of runs."
+        },
+        "dependencies": "The eligibility and rank recovery are from Theorem 4.2 and Section 3 of the accepted manuscript. Mathlib supplies finite types and natural summation. The dossier supplies the written counting argument.",
+        "domains": "Alphabet size and run count are natural numbers. Actual words use finite position and letter indices, and row states carry natural residual multiplicities.",
+        "evidence": {
+          "audit_sha256": "de843550e0c58e59c20946866591055df910a5c72093eaf9d64df47e22b19306",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa199688dd8aa2b6d85dc991f915a2325fe9ba324910e74fe2fc9d2129e849d9"
+        },
+        "nonvacuity": "For every positive alphabet size, multiplicity one at every rank is eligible. The singleton word gives a nonzero exact count in all three target conventions.",
+        "preparer": "site-publication-a20812c57f40ebe4e9d317a11f0713f1a580b143",
+        "reviewer": "site-review-SL2cuvd12j7ucuim3PILAG5yt4yphIf03eUlIWwXpSE",
+        "source_sha256": "2f2290f5e4ac28ca62513dc6ac18e9acc58270324b992327913a74503986bc87",
+        "target_digest": "3b9df22601ef9f34f9e5be125822490b742bf846ac19ab13725d75bce8a6fc19"
+      },
       "source": {
         "authors": [
           "Kenny Barrese",
@@ -37,7 +61,7 @@
         "revision": "a20812c57f40ebe4e9d317a11f0713f1a580b143",
         "sha256": "2f2290f5e4ac28ca62513dc6ac18e9acc58270324b992327913a74503986bc87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b9df22601ef9f34f9e5be125822490b742bf846ac19ab13725d75bce8a6fc19"
     }
   }

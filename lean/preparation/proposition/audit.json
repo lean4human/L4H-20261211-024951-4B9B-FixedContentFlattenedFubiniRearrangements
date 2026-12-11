@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With a single occupied rank, eligibility forces its multiplicity to be one. Later recursion may exhaust individual letters.",
+      "clause": "eligible-content",
+      "conclusion": "Increasing relabeling gives a bijection on tuples at this content and preserves both kinds of ascent and both kinds of leader order.",
+      "definitions": "Reduced content lists the positive multiplicities of occupied ranks in order. Each rank is one plus the sum of all earlier multiplicities.",
+      "dependencies": "The compaction uses the competition-ranking convention in Section 1 and the recovery of content in Section 3.",
+      "hypotheses": "Theorem 4.2 characterizes eligibility by positive multiplicities bounded by their one-based indices. Lean adds one to each zero-based index.",
+      "nonvacuity": "One copy of each letter is eligible for every positive alphabet size and gives a strictly increasing baseline tuple.",
+      "quantifiers": "The proposition ranges over every positive alphabet size and every natural multiplicity function on its finite alphabet.",
+      "scope_and_credit": "This is the domain of Section 6 item seven as characterized by Theorem 4.2 of the four source authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent equal letters start a strict run and continue a weak run. A strict descent starts a run of either kind.",
+      "clause": "maximal-runs",
+      "conclusion": "The first position starts a run. Every subsequent position starts a run precisely when its predecessor fails the comparison with it.",
+      "definitions": "A run is a maximal contiguous increasing or weakly increasing block. Its leader is the first letter.",
+      "dependencies": "The comparison uses the ordinary total order on the finite compressed alphabet described in the hypotheses.",
+      "hypotheses": "Positions are zero-based. At a positive position the preceding index is exactly one less than the current index.",
+      "nonvacuity": "Every eligible word has positive length and therefore its first position starts a run in either convention.",
+      "quantifiers": "Every position of a finite value word is tested as a possible run start under the selected run comparison.",
+      "scope_and_credit": "The strict and weak run definitions come from Section 2 on page five of the accepted manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equal pair of leaders is allowed when leaders are weak. A word can satisfy several convention-specific filters.",
+      "clause": "convention-counts",
+      "conclusion": "A specified run count requires the exact cardinality of the set of run starts. The total uses the absent count option.",
+      "definitions": "A word is counted once when its letter counts match the fixed content and the leaders satisfy the selected comparison.",
+      "dependencies": "The filter uses the run-start predicate and natural cardinality over the finite type of functions from positions to letters.",
+      "hypotheses": "The booleans choose the leader relation and run relation independently. The target guard selects the three pairs with a weak relation.",
+      "nonvacuity": "A single-letter word with multiplicity one contributes to each of the three classes and has one run.",
+      "quantifiers": "The count tests all words on indexed positions, and for every earlier and later pair of run starts it tests their leaders.",
+      "scope_and_credit": "Section 2 defines four membership classes. Item seven asks for the three classes other than the strict baseline at the same content.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint state can be absent or present at exhaustion and produces the same value when zero rows remain.",
+      "clause": "recurrence-base",
+      "conclusion": "The zero-row family contains one empty continuation when the inventory is exhausted and has size zero otherwise.",
+      "definitions": "The base count is one exactly when all components of the remaining content are zero.",
+      "dependencies": "Natural recursion supplies the zero branch and the finite alphabet supplies the components checked at exhaustion.",
+      "hypotheses": "Remaining multiplicities live on the same finite alphabet and may be zero once earlier rows consume their letters.",
+      "nonvacuity": "An exhausted state is reachable after selecting the singleton row of the eligible one-letter example.",
+      "quantifiers": "At the zero-row branch the rule applies to every remaining content and every previous-row state.",
+      "scope_and_credit": "The dossier includes the empty-word coefficient in its transfer section. This branch encodes the corresponding termination condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent previous row imposes no boundary test. With a previous row, equality across the cut is permitted for strict runs and forbidden for weak runs.",
+      "clause": "recurrence-step",
+      "conclusion": "Each admissible row contributes the count for one fewer row with componentwise depleted content and the new pair of endpoints.",
+      "definitions": "Sorted expansion uniquely determines the row from its multiplicities. Its first and last letters update the endpoint state.",
+      "dependencies": "Finite bounded choices and natural subtraction are sufficient because the bounds prevent any subtraction from exhausting more letters than available.",
+      "hypotheses": "Every entry of the row vector is at most the corresponding remaining multiplicity. Endpoints enforce a nonempty row, and a strict row uses any letter at most once.",
+      "nonvacuity": "The one-letter content admits its singleton row in each convention. The endpoint tests use its sole letter as both first and last.",
+      "quantifiers": "At a positive row count the sum ranges over all bounded row multiplicity vectors, using the previous state for the boundary test.",
+      "scope_and_credit": "The local cut and leader conditions specialize the written maximal-row enumeration in the dossier transfer section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero runs the positive original content gives zero on both sides. Above the word length there can be no such word or sequence of nonempty rows.",
+      "clause": "exact-distribution",
+      "conclusion": "The cardinality of the exact run-count class agrees with the natural count produced by the row recurrence.",
+      "definitions": "The direct count filters on the exact number of run starts. The recurrence starts with the full content and absent previous row.",
+      "dependencies": "The direct count and recurrence use the same ascent and leader relations and the same finite compressed alphabet.",
+      "hypotheses": "The alphabet is nonempty and the multiplicities satisfy the eligibility inequalities. At least one comparison is weak.",
+      "nonvacuity": "At a single occupied rank with one occurrence, the exact count for one run is one under all three selected conventions.",
+      "quantifiers": "For each admissible content and each of the three selected convention pairs, the equality holds for every natural number of runs.",
+      "scope_and_credit": "The equality records the run-count refinement explicitly requested in item seven. The written proof uses the marginal for the chosen run type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero term for a nonempty original word vanishes. A word admitted by several conventions is included separately in each applicable total.",
+      "clause": "aggregate-count",
+      "conclusion": "The direct cardinality with the absent run-count option matches the sum of the row counts over that entire finite range.",
+      "definitions": "Word length is the sum of all letter multiplicities. The range ending before length plus one includes both length and zero.",
+      "dependencies": "The total uses finite natural summation and the fixed-content exact-run equality for the same convention.",
+      "hypotheses": "Each run is nonempty, so its count is bounded by the number of indexed positions in the word.",
+      "nonvacuity": "The singleton example contributes one at its only possible run count and gives total one in all three conventions.",
+      "quantifiers": "For every admissible content and convention, the total sums the run-count contributions once for each natural index through the word length.",
+      "scope_and_credit": "Item seven asks for the totals. Theorems 3.6 and 5.1 address the two weak-leader totals, and the later dossier covers all three totals.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa199688dd8aa2b6d85dc991f915a2325fe9ba324910e74fe2fc9d2129e849d9",
+  "repository": "lean4human/L4H-20261211-024951-4B9B-FixedContentFlattenedFubiniRearrangements",
+  "reviewer_operation": "site-review-SL2cuvd12j7ucuim3PILAG5yt4yphIf03eUlIWwXpSE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The accepted manuscript fixes a content admitting the strict comparison for runs and leaders. Sections 1 through 3 set the tuple convention, the comparisons and the reduced-content representation, and Theorem 4.2 gives the full eligibility criterion. The exact number for every natural run count and the total are encoded for each of the three other membership classes, which answers both parts of item seven. Theorems 3.6 and 5.1 account for two unrefined totals in the original paper. The pinned dossier’s maximal-run argument supplies the written inclusive counts and their refinements. The standalone questions on extremal run counts or other content restrictions have separate source positions and independent counting goals.",
+  "source_digest": "2f2290f5e4ac28ca62513dc6ac18e9acc58270324b992327913a74503986bc87",
+  "target_id": "proposition"
+}
