@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024951-4B9B-FixedContentFlattenedFubiniRearrangements",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a reduced content $c=(c_1,\\ldots,c_m)$ admitting a flattened Fubini ranking with strict ascent runs and strictly increasing run leaders. A run is a maximal contiguous block with adjacent entries increasing under the chosen comparison. Its leader is its first entry. Count distinct rank tuples with this content in each of the three other conventions. These have weakly increasing leaders for strict runs, strictly increasing leaders for weak runs, or weakly increasing leaders for weak runs. For each convention, also count tuples with exactly $k$ runs of its chosen kind.\n\nLet $G_k(c,p)$ be the following row count for a given convention, where $p$ is either absent or a pair consisting of the previous run's leader and last letter. For $k=0$, the value is one if every remaining multiplicity is zero, and zero otherwise. For $k>0$, choose a nonzero vector $r$ with $0\\le r_i\\le c_i$. Its row is the word in increasing letter order with $r_i$ copies of letter $i$. For strict runs, require $r_i\\le1$ for every $i$. Write $a,b$ for the row's first and last letters. When $p=(a_0,b_0)$ is present, require that $a_0,a$ satisfy the chosen leader comparison and that $b_0\\ge a$ for strict runs or $b_0>a$ for weak runs. Sum $G_{k-1}(c-r,(a,b))$ over these choices.\n\nShow that the count with exactly $k$ runs is $G_k(c,\\varnothing)$, where $\\varnothing$ denotes the absent previous row. The total is $\\sum_{k=0}^{n}G_k(c,\\varnothing)$ for $n=\\sum_i c_i$. A tuple may belong to more than one convention.",
+          "title": "Fixed-content rearrangements of flattened Fubini rankings",
+          "value": "The recurrence counts the three rearrangement classes for the same content and evaluates their distributions by number of runs using only the remaining multiplicities and the previous run endpoints."
+        },
+        "zh": {
+          "statement": "固定一个可实现严格基准类的约化重数向量 $c=(c_1,\\ldots,c_m)$。在基准类中，每段游程严格递增，各段的首项也严格递增。游程是相邻项满足所选递增关系的极大连续段，首项就是该段的第一个元素。分别计算同一重数的不同排名元组在另外三种约定下的个数，即严格游程且首项弱递增、弱游程且首项严格递增、弱游程且首项弱递增。对每种约定，再按该约定所用的游程计算恰有 $k$ 段的元组个数。\n\n对每种约定，令 $G_k(c,p)$ 为下述逐段递推，其中 $p$ 没有值或记录上一段的首项和末项。若 $k=0$，剩余重数全为零时取一，否则取零。若 $k>0$，选择满足 $0\\le r_i\\le c_i$ 的非零重数向量 $r$。按字母从小到大排列，每个字母 $i$ 放入 $r_i$ 次，得到一段。严格游程还要求每个 $r_i\\le1$。设此段首末项为 $a,b$。若 $p=(a_0,b_0)$，则要求 $a_0,a$ 满足该约定的首项比较，且严格游程要求 $b_0\\ge a$，弱游程要求 $b_0>a$。对所有这样的选择求和，每项为 $G_{k-1}(c-r,(a,b))$。\n\n证明恰有 $k$ 段的个数为 $G_k(c,\\varnothing)$，其中 $\\varnothing$ 表示没有上一段。总数为 $\\sum_{k=0}^{n}G_k(c,\\varnothing)$，其中 $n=\\sum_i c_i$。同一元组可以计入多种约定。",
+          "title": "固定重数的平坦 Fubini 排名重排计数",
+          "value": "该递推在同一重数下计算三种重排类别的总数，并仅用剩余重数及上一段的首末项计算各类的游程数分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kenny Barrese",
+          "Jennifer Elder",
+          "Pamela E. Harris",
+          "Anthony Simpson"
+        ],
+        "locator": "Enumerating flat Fubini rankings, accepted manuscript, Section 6, item (7), page 23.",
+        "path": "README.md",
+        "prior_credit": "Theorems 3.6 and 5.1 of the source give the inclusive totals for weak leaders. The fixed Trureturing dossier gives a written maximal-run proof of the joint enumeration and a finite recurrence. The present formulation uses its marginal for the run convention of each class.",
+        "revision": "a20812c57f40ebe4e9d317a11f0713f1a580b143",
+        "sha256": "2f2290f5e4ac28ca62513dc6ac18e9acc58270324b992327913a74503986bc87"
+      },
+      "state": "preparing",
+      "target_digest": "3b9df22601ef9f34f9e5be125822490b742bf846ac19ab13725d75bce8a6fc19"
+    }
+  }
 }
